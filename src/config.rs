@@ -9,17 +9,8 @@ pub const KALSHI_WS_URL: &str = "wss://api.elections.kalshi.com/trade-api/ws/v2"
 /// Kalshi REST API base URL
 pub const KALSHI_API_BASE: &str = "https://api.elections.kalshi.com/trade-api/v2";
 
-/// Polymarket WebSocket URL
-pub const POLYMARKET_WS_URL: &str = "wss://ws-subscriptions-clob.polymarket.com/ws/market";
-
-/// Gamma API base URL (Polymarket market data)
-pub const GAMMA_API_BASE: &str = "https://gamma-api.polymarket.com";
-
 /// Arb threshold: alert when total cost < this (e.g., 0.995 = 0.5% profit)
 pub const ARB_THRESHOLD: f64 = 0.995;
-
-/// Polymarket ping interval (seconds) - keep connection alive
-pub const POLY_PING_INTERVAL_SECS: u64 = 30;
 
 /// Kalshi API rate limit delay (milliseconds between requests)
 /// Kalshi limit: 20 req/sec = 50ms minimum. We use 60ms for safety margin.

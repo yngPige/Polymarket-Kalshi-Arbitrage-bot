@@ -102,19 +102,17 @@ impl std::fmt::Display for TripReason {
 pub struct MarketPosition {
     pub kalshi_yes: i64,
     pub kalshi_no: i64,
-    pub poly_yes: i64,
-    pub poly_no: i64,
 }
 
 #[allow(dead_code)]
 impl MarketPosition {
     pub fn net_position(&self) -> i64 {
         // Net exposure: positive = long YES, negative = long NO
-        (self.kalshi_yes + self.poly_yes) - (self.kalshi_no + self.poly_no)
+        self.kalshi_yes - self.kalshi_no
     }
     
     pub fn total_contracts(&self) -> i64 {
-        self.kalshi_yes + self.kalshi_no + self.poly_yes + self.poly_no
+        self.kalshi_yes + self.kalshi_no
     }
 }
 
@@ -219,7 +217,7 @@ impl CircuitBreaker {
     }
     
     /// Record a successful execution
-    pub async fn record_success(&self, market_id: &str, kalshi_contracts: i64, poly_contracts: i64, pnl: f64) {
+    pub async fn record_success(&self, market_id: &str, kalshi_yes: i64, kalshi_no: i64, pnl: f64) {
         // Reset consecutive errors
         self.consecutive_errors.store(0, Ordering::SeqCst);
         
@@ -230,8 +228,8 @@ impl CircuitBreaker {
         // Update positions
         let mut positions = self.positions.write().await;
         let pos = positions.entry(market_id.to_string()).or_default();
-        pos.kalshi_yes += kalshi_contracts;
-        pos.poly_no += poly_contracts;
+        pos.kalshi_yes += kalshi_yes;
+        pos.kalshi_no += kalshi_no;
     }
     
     /// Record an error
