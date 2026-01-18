@@ -638,24 +638,11 @@ fn process_kalshi_delta(market: &crate::types::AtomicMarketState, body: &KalshiW
 async fn send_kalshi_arb_request(
     market_id: u16,
     market: &crate::types::AtomicMarketState,
-    arb_mask: u8,
+    _arb_mask: u8,
     exec_tx: &mpsc::Sender<FastExecutionRequest>,
     clock: &NanoClock,
 ) {
-    let (k_yes, k_no, k_yes_size, k_no_size) = market.kalshi.load();
-    let (p_yes, p_no, p_yes_size, p_no_size) = market.poly.load();
-
-    let (yes_price, no_price, yes_size, no_size, arb_type) = if arb_mask & 1 != 0 {
-        (p_yes, k_no, p_yes_size, k_no_size, ArbType::PolyYesKalshiNo)
-    } else if arb_mask & 2 != 0 {
-        (k_yes, p_no, k_yes_size, p_no_size, ArbType::KalshiYesPolyNo)
-    } else if arb_mask & 4 != 0 {
-        (p_yes, p_no, p_yes_size, p_no_size, ArbType::PolyOnly)
-    } else if arb_mask & 8 != 0 {
-        (k_yes, k_no, k_yes_size, k_no_size, ArbType::KalshiOnly)
-    } else {
-        return;
-    };
+    let (yes_price, no_price, yes_size, no_size) = market.kalshi.load();
 
     let req = FastExecutionRequest {
         market_id,
@@ -663,7 +650,7 @@ async fn send_kalshi_arb_request(
         no_price,
         yes_size,
         no_size,
-        arb_type,
+        arb_type: ArbType::KalshiOnly,
         detected_ns: clock.now_ns(),
     };
 

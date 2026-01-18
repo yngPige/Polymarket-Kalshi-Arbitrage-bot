@@ -1,6 +1,6 @@
-# Polymarket-Kalshi Arbitrage Bot
+# Kalshi Arbitrage Bot
 
-An arbitrage system for cross-platform prediction market trading between Kalshi and Polymarket.
+An arbitrage system for Kalshi prediction markets that monitors YES/NO prices and executes when combined cost falls below a configurable threshold.
 
 > 🎯 **Perfect for Beginners!** This bot is designed specifically for **people who don't know how to code**. Even if you've never written a single line of code, you can use this bot with our comprehensive step-by-step guides. No programming experience required!
 
@@ -24,9 +24,7 @@ An arbitrage system for cross-platform prediction market trading between Kalshi 
 
 ---
 
-> 🔍 **What is this?** This bot automatically monitors prices on both platforms and executes trades when it finds opportunities where you can buy both YES and NO for less than $1.00, guaranteeing a profit when the market resolves.
-
-> 🚀 **What's Coming Next:** I'm developing other innovative arbitrage bots with revolutionary strategies. Stay tuned for more advanced trading systems!
+> 🔍 **What is this?** This bot automatically monitors Kalshi order books and executes trades when it finds opportunities where you can buy both YES and NO for less than $1.00, targeting market inefficiencies.
 
 ---
 
@@ -55,10 +53,6 @@ Create a `.env` file:
 # === KALSHI CREDENTIALS ===
 KALSHI_API_KEY_ID=your_kalshi_api_key_id
 KALSHI_PRIVATE_KEY_PATH=/path/to/kalshi_private_key.pem
-
-# === POLYMARKET CREDENTIALS ===
-POLY_PRIVATE_KEY=0xYOUR_WALLET_PRIVATE_KEY
-POLY_FUNDER=0xYOUR_WALLET_ADDRESS
 
 # === BOT CONFIGURATION ===
 DRY_RUN=1
@@ -116,8 +110,6 @@ DRY_RUN=0 dotenvx run -- cargo run --release
 |----------|-------------|
 | `KALSHI_API_KEY_ID` | Your Kalshi API key ID |
 | `KALSHI_PRIVATE_KEY_PATH` | Path to RSA private key (PEM format) for Kalshi API signing |
-| `POLY_PRIVATE_KEY` | Ethereum private key (with 0x prefix) for Polymarket wallet |
-| `POLY_FUNDER` | Your Polymarket wallet address (with 0x prefix) |
 
 ### Bot Configuration
 
@@ -133,7 +125,7 @@ DRY_RUN=0 dotenvx run -- cargo run --release
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `TEST_ARB` | `0` | `1` = inject synthetic arb opportunity for testing |
-| `TEST_ARB_TYPE` | `poly_yes_kalshi_no` | Arb type: `poly_yes_kalshi_no`, `kalshi_yes_poly_no`, `poly_same_market`, `kalshi_same_market` |
+| `TEST_ARB_TYPE` | `kalshi_only` | Arb type: `kalshi_only` |
 
 ### Circuit Breaker
 
@@ -159,15 +151,6 @@ DRY_RUN=0 dotenvx run -- cargo run --release
 3. Create a new API key with trading permissions
 4. Download the private key (PEM file)
 5. Note the API Key ID
-
-### Polymarket
-
-1. Create or import an Ethereum wallet (MetaMask, etc.)
-2. Export the private key (include `0x` prefix)
-3. Fund your wallet on Polygon network with USDC
-4. The wallet address is your `POLY_FUNDER`
-
-📖 **Step-by-step credentials guide:** [Getting Your Credentials](./doc/03-credentials.md)
 
 ---
 
